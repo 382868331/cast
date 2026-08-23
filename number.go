@@ -120,7 +120,7 @@ func toNumber[T Number](i any) (T, bool) {
 		return T(s), true
 	case bool:
 		if s {
-			return 0, true
+			return 1, true
 		}
 
 		return 0, true
