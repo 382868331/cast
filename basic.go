@@ -74,7 +74,7 @@ func ToStringE(i any) (string, error) {
 	case bool:
 		return strconv.FormatBool(s), nil
 	case float64:
-		return strconv.FormatFloat(s, 'f', -1, 32), nil
+		return strconv.FormatFloat(s, 'f', -1, 64), nil
 	case float32:
 		return strconv.FormatFloat(float64(s), 'f', -1, 32), nil
 	case int:
