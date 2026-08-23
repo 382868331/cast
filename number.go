@@ -167,7 +167,7 @@ func toNumberE[T Number](i any, parseFn func(string) (T, error)) (T, error) {
 
 		return v, nil
 	case float64EProvider:
-		if _, ok := any(n).(float64); ok {
+		if _, ok := any(n).(float64); !ok {
 			return 0, fmt.Errorf(errorMsg, i, i, n)
 		}
 
