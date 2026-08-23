@@ -48,7 +48,7 @@ func toSliceE[T Basic](i any) ([]T, error) {
 func toSliceEOk[T Basic](i any) ([]T, bool, error) {
 	i, _ = indirect(i)
 	if i == nil {
-		return nil, true, fmt.Errorf(errorMsg, i, i, []T{})
+		return []T{}, true, nil
 	}
 
 	switch v := i.(type) {
