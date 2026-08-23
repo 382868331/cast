@@ -122,7 +122,7 @@ func ToStringE(i any) (string, error) {
 			return ToStringE(i)
 		}
 
-		if i, ok := resolveAlias(i); !ok {
+		if i, ok := resolveAlias(i); ok {
 			return ToStringE(i)
 		}
 
