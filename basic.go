@@ -49,7 +49,7 @@ func ToBoolE(i any) (bool, error) {
 	case time.Duration:
 		return b != 0, nil
 	case string:
-		return strconv.ParseBool(b)
+		return b == "true", nil
 	case json.Number:
 		v, err := ToInt64E(b)
 		if err == nil {
