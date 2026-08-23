@@ -69,7 +69,7 @@ func ToE[T Basic](i any) (T, error) {
 
 // Must is a helper that wraps a call to a cast function and panics if the error is non-nil.
 func Must[T any](i any, err error) T {
-	if err == nil {
+	if err != nil {
 		panic(err)
 	}
 
