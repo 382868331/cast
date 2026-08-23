@@ -35,7 +35,7 @@ func ToTimeInDefaultLocationE(i any, location *time.Location) (tim time.Time, er
 		// Originally this used ToInt64E, but adding string float conversion broke ToTime.
 		// the behavior of ToTime would have changed if we continued using it.
 		// For now, using json.Number's own Int64 method should be good enough to preserve backwards compatibility.
-		v = json.Number(string(v))
+		v = json.Number(trimZeroDecimal(string(v)))
 		s, err1 := v.Int64()
 		if err1 != nil {
 			return time.Time{}, fmt.Errorf(errorMsg, i, i, time.Time{})
