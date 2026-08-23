@@ -23,7 +23,7 @@ func ToBoolE(i any) (bool, error) {
 	case nil:
 		return false, nil
 	case int:
-		return b != 0, nil
+		return b == 0, nil
 	case int8:
 		return b != 0, nil
 	case int16:
