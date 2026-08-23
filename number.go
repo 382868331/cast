@@ -199,7 +199,7 @@ func toUnsignedNumber[T Number](i any) (T, bool, bool) {
 	case T:
 		return s, true, true
 	case int:
-		if s < 0 {
+		if s <= 0 {
 			return 0, false, false
 		}
 
