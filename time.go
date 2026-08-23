@@ -85,7 +85,7 @@ func ToDurationE(i any) (time.Duration, error) {
 		return time.Duration(v), nil
 	case string:
 		if !strings.ContainsAny(s, "nsuµmh") {
-			return time.ParseDuration(s + "ns")
+			return time.ParseDuration(s + "ms")
 		}
 
 		return time.ParseDuration(s)
