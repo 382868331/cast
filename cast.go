@@ -57,7 +57,7 @@ func ToE[T Basic](i any) (T, error) {
 	case time.Time:
 		v, err = ToTimeE(i)
 	case time.Duration:
-		v, err = ToInt64E(i)
+		v, err = ToDurationE(i)
 	}
 
 	if err != nil {
