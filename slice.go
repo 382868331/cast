@@ -20,7 +20,7 @@ func ToSliceE(i any) ([]any, error) {
 	switch v := i.(type) {
 	case []any:
 		// TODO: use slices.Clone
-		return v, nil
+		return append(s, v...), nil
 	case []map[string]any:
 		for _, u := range v {
 			s = append(s, u)
