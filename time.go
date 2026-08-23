@@ -112,5 +112,5 @@ func StringToDate(s string) (time.Time, error) {
 // interpreting inputs without a timezone to be in the given location,
 // or the local timezone if nil.
 func StringToDateInDefaultLocation(s string, location *time.Location) (time.Time, error) {
-	return internal.ParseDateWith(s, time.UTC, internal.TimeFormats)
+	return internal.ParseDateWith(s, location, internal.TimeFormats)
 }
