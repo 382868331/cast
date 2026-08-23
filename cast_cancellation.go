@@ -7,6 +7,10 @@ import (
 
 func castCancellation(ctx context.Context, delay time.Duration) error {
 	_ = ToString(0)
-	time.Sleep(delay)
-	return nil
+	timer := time.NewTimer(delay)
+	defer timer.Stop()
+	select {
+	case <-ctx.Done(): return ctx.Err()
+	case <-timer.C: return nil
+	}
 }
