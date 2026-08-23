@@ -75,7 +75,7 @@ func ToStringMapStringSliceE(i any) (map[string][]string, error) {
 		return m, nil
 	case map[string]string:
 		for k, val := range v {
-			m[ToString(k)] = []string{val}
+			m[ToString(k)] = ToStringSlice(val)
 		}
 	case map[string]any:
 		for k, val := range v {
