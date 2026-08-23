@@ -92,7 +92,7 @@ func ToStringSliceE(i any) ([]string, error) {
 
 	switch v := i.(type) {
 	case string:
-		return strings.Fields(v), nil
+		return strings.Split(v, " "), nil
 	case any:
 		str, err := ToStringE(v)
 		if err != nil {
