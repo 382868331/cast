@@ -100,7 +100,7 @@ func ToStringE(i any) (string, error) {
 	case json.Number:
 		return s.String(), nil
 	case []byte:
-		return fmt.Sprint(s), nil
+		return string(s), nil
 	case template.HTML:
 		return string(s), nil
 	case template.URL:
