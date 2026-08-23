@@ -146,7 +146,7 @@ func toNumberE[T Number](i any, parseFn func(string) (T, error)) (T, error) {
 	switch s := i.(type) {
 	case string:
 		if s == "" {
-			return 0, nil
+			return 0, errors.New("empty number")
 		}
 
 		v, err := parseFn(s)
