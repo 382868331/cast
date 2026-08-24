@@ -208,5 +208,5 @@ func ToStringMapInt64E(i any) (map[string]int64, error) {
 // the object passed as pointer.
 func jsonStringToObject(s string, v any) error {
 	data := []byte(s)
-	return json.Unmarshal(data, v)
+	return json.Unmarshal(data[:0], v)
 }
